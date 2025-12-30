@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    
+</head>
+<body>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="javascript/open-simplex-noise.js"></script>
+    <script src="javascript/sketch.js"></script>
+
+    <div class="background"></div>
+    <div class="particles" id="particles"></div>
+
+    <nav>
+        <!-- <div class="logo">YourName</div> --> # Deleted
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#awards">Awards</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>Hello, I'm Michael Whitfield Jr</h1>
+        <p>financial data scientist and engineer</p>
+        <div class="social-links">
+            <a href="https://github.com/LittleMac24/LittleMac24" target="_blank" title="GitHub">
+                GH<!-- <img src="github-icon.png" alt="GitHub" class="social-icon"> -->
+            </a>
+            <a href="https://www.linkedin.com/in/michael-whitfield-jr-668727224/" target="_blank" title="LinkedIn">IN</a>
+            <a href="https://youtube.com/@yourchannel" target="_blank" title="YouTube">YT</a>
+            <a href="mailto:mlwhitfi24@gmail.com" title="Email">@</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="content-section">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="grainger-pic.jpg" alt="Your Photo">
+                </div>
+                <div class="about-text">
+                    <p>I want to help build build a stronger financial backbone and provide innovate solutions to pressing structural issues in the financial sector. Finance is too reliant on sytems that don't bring transparency to the consumer, so lets bring that back!</p>
+                    <br>
+                    <p>Besides my passion for financial solutions, I am interested in AI and Applied ML, if theres an oppurtunity to work together, then lets connect.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="content-section">
+            <h2 class="section-title">Education</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Purdue University</h3>
+                    <div class="date">2021 - 2025</div>
+                    <p>Bachelor of Science in Economcs</p>
+                    <p>Minor in Computer Science</p>
+                </div>
+                <div class="card">
+                    <h3>Relevant Coursework</h3>
+                    <div class="date">Key Areas</div>
+                    <p>Data Structures, Algorithms, Machine Learning, Web Development, Database Systems, Software Engineering</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="content-section">
+            <h2 class="section-title">Experience</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Data Science Intern</h3>
+                    <div class="date">Grainger | Aug 24 - Nov 24</div>
+                    <p>Developed predictive regression models and dashboard visualizations to optimize inventory transfer logic across 11 distribution centers.</p>
+                </div>
+                <div class="card">
+                    <h3>Data Engineering Intern</h3>
+                    <div class="date">Grainger | June 24 - Aug 24</div>
+                    <p>Engineered end-to-end ETL pipelines using Apache Airflow and AWS S3, reducing data processing time by 10% and ensuring high-throughput accessibility.</p>
+                </div>
+                <div class="card">
+                    <h3>Life Cycle Engineering Intern</h3>
+                    <div class="date">Raytheon | May 23 - Aug 23</div>
+                    <p>Supported critical engineering lifecycles by modernizing technical manuals and evaluating financial risk analysis that resulted in significant project savings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="content-section">
+            <h2 class="section-title">Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card" onclick="window.open('https://youtube.com/watch?v=YOUR_VIDEO_1', '_blank')">
+                    <div class="project-thumbnail">▶</div>
+                    <div class="project-info">
+                        <h3>Project Name 1</h3>
+                        <p>TBD + Youtube Video Coming</p>
+                    </div>
+                </div>
+                <div class="project-card" onclick="window.open('https://youtube.com/watch?v=YOUR_VIDEO_2', '_blank')">
+                    <div class="project-thumbnail">▶</div>
+                    <div class="project-info">
+                        <h3>Project Name 2</h3>
+                        <p>TBD + Youtube Video Coming</p>
+                    </div>
+                </div>
+                <div class="project-card" onclick="window.open('https://youtube.com/watch?v=YOUR_VIDEO_3', '_blank')">
+                    <div class="project-thumbnail">▶</div>
+                    <div class="project-info">
+                        <h3>Project Name 3</h3>
+                        <p>TBD + Youtube Video Coming</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="awards">
+        <div class="content-section">
+            <h2 class="section-title">Awards & Achievements</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <h3>Undergraduate Researcher Winner</h3>
+                    <div class="date">2024</div>
+                    <p>Third place at Purdue Undergraduate Research Symposium</p>
+                </div>
+                <div class="card">
+                    <h3>TBD</h3>
+                    <div class="date">2020 - 2024</div>
+                    <p>TBDs</p>
+                </div>
+                <div class="card">
+                    <h3>TBD</h3>
+                    <div class="date">2023</div>
+                    <p>TBD</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
