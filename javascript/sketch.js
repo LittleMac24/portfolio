@@ -54,11 +54,14 @@ window.onresize = () => {
 
 function draw() {
     // background('#36bd00d6');
-    background('#000000ff');
+    // background('#000000ff');
+    background('#2D3047');
     // background('#c09300ff');
     // background('#685519ff');
-    strokeWeight(20);
+    strokeWeight(4);
     stroke('#FFD700');
+    // stroke('#6b5200');
+    // stroke('#7a5d00');
     // stroke('#39220eff');
     let xoff = 0;
     for (let i = 0; i < cols; i++) {
