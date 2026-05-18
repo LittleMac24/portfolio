@@ -3,7 +3,7 @@
 //
 // Customised for this portfolio:
 //   - Transparent background so the CSS gradient shows through
-//   - Theme-aware stroke colour (low-opacity teal in dark mode, near-black in light mode)
+//   - Theme-aware stroke colour (low-opacity amber in dark mode, near-black in light mode)
 //   - Thinner lines (1.5px) so the pattern reads as texture, not a focal point
 
 let rez;
@@ -14,8 +14,8 @@ let noise;
 let zoff = 0;
 let w, h;
 
-const STROKE_DARK  = 'rgba(91, 192, 190, 0.18)';   // muted teal on dark bg
-const STROKE_LIGHT = 'rgba(20, 24, 42, 0.10)';      // muted ink on light bg
+const STROKE_DARK  = 'rgba(232, 181, 71, 0.14)';   // muted amber on black bg
+const STROKE_LIGHT = 'rgba(20, 16, 8, 0.09)';       // muted ink on cream bg
 
 function currentStroke() {
     const theme = document.documentElement.getAttribute('data-theme');
