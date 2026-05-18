@@ -3,49 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Your Portfolio</title>
+    <title>Michael Whitfield Jr — Data Engineer &amp; Data Scientist</title>
+    <meta name="description" content="Portfolio of Michael Whitfield Jr — Data Engineer &amp; Data Scientist. Python, SQL, Airflow, AWS, scikit-learn. Open to full-time roles.">
     <link rel="stylesheet" href="styles.css">
-    
+    <script>
+        // Apply saved theme before paint to avoid flash
+        (function () {
+            const saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
 </head>
 <body>
 
+    <!-- Marching-squares background (p5.js + open-simplex-noise + sketch.js) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
     <script src="/javascript/open-simplex-noise.js"></script>
     <script src="/javascript/sketch.js"></script>
 
-    <div class="background"></div>
-    <div class="particles" id="particles"></div>
-
     <nav>
-        <div class="logo-container">
+        <a href="#home" class="logo-container" aria-label="Home">
             <img src="mikey-2026.png" alt="Logo" class="logo-img">
-        </div>
+        </a>
         <ul class="nav-links">
             <li><a href="#home">Home</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
             <li><a href="#experience">Experience</a></li>
             <li><a href="#projects">Projects</a></li>
-            <li><a href="#awards">Awards</a></li>
+            <li><a href="#education">Education</a></li>
         </ul>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+        </button>
     </nav>
 
     <section id="home" class="hero">
-        <h1>Hello, I'm Michael Whitfield Jr</h1>
-        <p>Financial Data Scientist and Engineer</p>
-        <div class="social-links">
-            <a href="https://github.com/LittleMac24/LittleMac24" target="_blank" title="GitHub">
-                <img src="github-icon-dark.svg" alt="GitHub" class="social-icon">
-            </a>
-            <a href="https://www.linkedin.com/in/michael-whitfield-jr-668727224/" target="_blank" title="LinkedIn">
-                <img src="linkedin-logo.png" alt="LinkedIn" class="social-icon">
-            </a>
-            <a href="https://youtube.com/@yourchannel" target="_blank" title="YouTube">
-                <img src = 'youtube.png' alt="Youtube" class="social-icon">
-            </a>
-                <a href="mailto:mlwhitfi24@gmail.com" title="Email">
-                    <img src="email.png" alt = 'Gmail' class = 'social-icon'>
+        <div class="hero-container">
+            <span class="status-pill">Open to full-time Data Engineer &amp; Data Scientist roles</span>
+            <h1>Hello, I'm Michael Whitfield Jr</h1>
+            <p class="hero-subtitle">Data Engineer &amp; Data Scientist</p>
+            <p class="hero-tagline">Building data pipelines and ML systems that turn messy data into clear decisions.</p>
+            <div class="cta-row">
+                <a href="#projects" class="btn btn-primary">View Projects</a>
+                <a href="mailto:mlwhitfi24@gmail.com" class="btn btn-secondary">Get in Touch</a>
+            </div>
+            <div class="social-links">
+                <a href="https://github.com/LittleMac24" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
+                    <img src="github-icon-dark.svg" alt="" class="social-icon">
                 </a>
+                <a href="https://www.linkedin.com/in/michael-whitfield-jr-668727224/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
+                    <img src="linkedin-logo.png" alt="" class="social-icon">
+                </a>
+                <a href="mailto:mlwhitfi24@gmail.com" title="Email" aria-label="Email">
+                    <img src="email.png" alt="" class="social-icon">
+                </a>
+            </div>
         </div>
     </section>
 
@@ -54,31 +72,56 @@
             <h2 class="section-title">About Me</h2>
             <div class="about-content">
                 <div class="about-image">
-                    <img src="grainger-pic.jpg" alt="Your Photo">
+                    <img src="grainger-pic.jpg" alt="Michael Whitfield Jr">
                 </div>
                 <div class="about-text">
-                    <p>I want to help build build a stronger financial backbone and provide innovate solutions to pressing structural issues in the financial sector. Finance is too reliant on sytems that don't bring transparency to the consumer, so lets bring that back!</p>
-                    <br>
-                    <p>Besides my passion for financial solutions, I am interested in AI and Applied ML, if theres an oppurtunity to work together, then lets connect.</p>
+                    <p>Purdue alum and data practitioner working at the seam between engineering and analytics. I build the pipelines that get clean data where it needs to go, then use that data to ship models and analyses that actually drive decisions.</p>
+                    <p>Recent work spans ETL on Airflow + AWS, predictive modeling with scikit-learn, and reproducible analysis notebooks. If you have a hard data problem and want it solved cleanly, let's connect.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="education">
+    <section id="skills">
         <div class="content-section">
-            <h2 class="section-title">Education</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <h3>Purdue University</h3>
-                    <div class="date">2021 - 2025</div>
-                    <p>Bachelor of Science in Economcs</p>
-                    <p>Minor in Computer Science</p>
+            <h2 class="section-title">Skills &amp; Stack</h2>
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h3>Languages</h3>
+                    <div class="badge-row">
+                        <span class="badge">Python</span>
+                        <span class="badge">SQL</span>
+                        <span class="badge">JavaScript</span>
+                    </div>
                 </div>
-                <div class="card">
-                    <h3>Relevant Coursework</h3>
-                    <div class="date">Key Areas</div>
-                    <p>Data Structures, Algorithms, Machine Learning, Web Development, Database Systems, Software Engineering</p>
+                <div class="skill-group">
+                    <h3>Data &amp; ML</h3>
+                    <div class="badge-row">
+                        <span class="badge">pandas</span>
+                        <span class="badge">scikit-learn</span>
+                        <span class="badge">NumPy</span>
+                        <span class="badge">Jupyter</span>
+                        <span class="badge">Streamlit</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>Engineering</h3>
+                    <div class="badge-row">
+                        <span class="badge">Airflow</span>
+                        <span class="badge">Spark</span>
+                        <span class="badge">AWS</span>
+                        <span class="badge">Docker</span>
+                        <span class="badge">REST APIs</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h3>Viz &amp; Reporting</h3>
+                    <div class="badge-row">
+                        <span class="badge">matplotlib</span>
+                        <span class="badge">seaborn</span>
+                        <span class="badge">Quarto</span>
+                        <span class="badge">Vite</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -90,18 +133,18 @@
             <div class="card-grid">
                 <div class="card">
                     <h3>Data Science Intern</h3>
-                    <div class="date">Grainger | Aug 24 - Nov 24</div>
-                    <p>Developed predictive regression models and dashboard visualizations to optimize inventory transfer logic across 11 distribution centers.</p>
+                    <div class="date">Grainger · Aug 2024 – Nov 2024</div>
+                    <p>Built predictive regression models and dashboards to optimize inventory transfer logic across 11 distribution centers.</p>
                 </div>
                 <div class="card">
                     <h3>Data Engineering Intern</h3>
-                    <div class="date">Grainger | June 24 - Aug 24</div>
-                    <p>Engineered end-to-end ETL pipelines using Apache Airflow and AWS S3, reducing data processing time by 10% and ensuring high-throughput accessibility.</p>
+                    <div class="date">Grainger · Jun 2024 – Aug 2024</div>
+                    <p>Engineered end-to-end ETL pipelines on Apache Airflow + AWS S3, cutting data processing time by 10% and improving downstream accessibility.</p>
                 </div>
                 <div class="card">
                     <h3>Life Cycle Engineering Intern</h3>
-                    <div class="date">Raytheon | May 23 - Aug 23</div>
-                    <p>Supported critical engineering lifecycles by modernizing technical manuals and evaluating financial risk analysis that resulted in significant project savings.</p>
+                    <div class="date">Raytheon · May 2023 – Aug 2023</div>
+                    <p>Modernized technical manuals and ran financial risk analysis on engineering lifecycles, contributing to meaningful program-level savings.</p>
                 </div>
             </div>
         </div>
@@ -109,44 +152,131 @@
 
     <section id="projects">
         <div class="content-section">
-            <h2 class="section-title">Projects</h2>
+            <h2 class="section-title">Featured Projects</h2>
             <div class="projects-grid">
-                <div class="project-card" onclick="window.open('https://littlemac24.github.io/latitude/', '_blank')">
+
+                <article class="project-card">
                     <div class="project-thumbnail">
-                        <img src="product-analysis.png" alt="Latitude Thumbnail">
+                        <img src="march-madness.png" alt="March Madness Fan Predictor">
                     </div>
                     <div class="project-info">
-                        <h3>AI Game Product Analysis</h3>
-                        <p>Product Report for startup</p>
+                        <div class="project-tags">
+                            <span class="tag">ML</span>
+                            <span class="award-badge">🥉 3rd place · CCAC 2024</span>
+                        </div>
+                        <h3>March Madness Fan Predictor</h3>
+                        <p>RandomForest model predicting NCAA bracket choices by quantifying geographic fan bias. <strong>67% accuracy on 76k+ brackets</strong> using Haversine distance features and KenPom analytics.</p>
+                        <div class="badge-row">
+                            <span class="badge">Python</span>
+                            <span class="badge">scikit-learn</span>
+                            <span class="badge">Streamlit</span>
+                            <span class="badge">pandas</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/LittleMac24/ccac-competion" target="_blank" rel="noopener" class="btn btn-small">GitHub ↗</a>
+                        </div>
                     </div>
-                </div>
-            
-                <div class="project-card" onclick="window.open('https://github.com/LittleMac24/ccac-competion', '_blank')">
-                    <div class="project-thumbnail">
-                        <img src="march-madness.png" alt="NCAA Thumbnail">
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumbnail project-thumbnail--placeholder">
+                        <span class="thumb-emoji">⚡</span>
                     </div>
                     <div class="project-info">
-                        <h3>NCAA Customer Segmentation Analysis Tool</h3>
-                        <p>Application to understand customer behavior and preferences</p>
+                        <div class="project-tags">
+                            <span class="tag">Automation</span>
+                        </div>
+                        <h3>ClickUp Sprint Importer</h3>
+                        <p>Python CLI that turns a JSON sprint spec into a fully-structured ClickUp board — Space → Folder → List → Tasks → Subtasks — in one run. Tests included.</p>
+                        <div class="badge-row">
+                            <span class="badge">Python</span>
+                            <span class="badge">requests</span>
+                            <span class="badge">pytest</span>
+                            <span class="badge">REST API</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/LittleMac24/clickup-automation" target="_blank" rel="noopener" class="btn btn-small">GitHub ↗</a>
+                        </div>
                     </div>
-                </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumbnail project-thumbnail--placeholder">
+                        <span class="thumb-emoji">📊</span>
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="tag">Data Analysis</span>
+                        </div>
+                        <h3>Shopping Behavior Analysis</h3>
+                        <p>EDA on retail shopper data — pandas/seaborn pipeline producing customer-segment insights and pairplot visualizations.</p>
+                        <div class="badge-row">
+                            <span class="badge">Python</span>
+                            <span class="badge">pandas</span>
+                            <span class="badge">seaborn</span>
+                            <span class="badge">Jupyter</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/LittleMac24/shopping-analysis" target="_blank" rel="noopener" class="btn btn-small">GitHub ↗</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumbnail">
+                        <img src="product-analysis.png" alt="Latitude — Analysis & Reporting">
+                    </div>
+                    <div class="project-info">
+                        <div class="project-tags">
+                            <span class="tag">Reporting</span>
+                        </div>
+                        <h3>Latitude — Analysis &amp; Reporting</h3>
+                        <p>Reproducible Jupyter + Quarto workflow that turns raw data into a publishable HTML report. Clean separation between exploration and deliverable.</p>
+                        <div class="badge-row">
+                            <span class="badge">Python</span>
+                            <span class="badge">Jupyter</span>
+                            <span class="badge">Quarto</span>
+                            <span class="badge">Poetry</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/LittleMac24/latitude" target="_blank" rel="noopener" class="btn btn-small">GitHub ↗</a>
+                            <a href="https://littlemac24.github.io/latitude/" target="_blank" rel="noopener" class="btn btn-small btn-primary-small">Live ↗</a>
+                        </div>
+                    </div>
+                </article>
+
             </div>
         </div>
     </section>
 
-    <section id="awards">
+    <section id="education">
         <div class="content-section">
-            <h2 class="section-title">Awards & Achievements</h2>
+            <h2 class="section-title">Education &amp; Awards</h2>
             <div class="card-grid">
                 <div class="card">
-                    <h3>Undergraduate Researcher Winner</h3>
+                    <h3>Purdue University</h3>
+                    <div class="date">2021 – 2025</div>
+                    <p>B.S. in Economics, Minor in Computer Science.</p>
+                    <p class="text-muted">Coursework: Data Structures, Algorithms, Machine Learning, Database Systems, Software Engineering.</p>
+                </div>
+                <div class="card">
+                    <h3>🥉 3rd Place — CCAC 2024</h3>
+                    <div class="date">NCAA &amp; CCAC Research Competition</div>
+                    <p>Won 3rd place for the March Madness Fan Predictor project — RandomForest model on 76k+ brackets.</p>
+                </div>
+                <div class="card">
+                    <h3>Purdue Undergraduate Research Symposium</h3>
                     <div class="date">2024</div>
-                    <p>Third place at Purdue Undergraduate Research Symposium</p>
+                    <p>Third place finish for undergraduate research presentation.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <script src="/script.js"></script>
+    <footer>
+        <p>© <span id="year"></span> Michael Whitfield Jr · <a href="https://github.com/LittleMac24" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/michael-whitfield-jr-668727224/" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:mlwhitfi24@gmail.com">mlwhitfi24@gmail.com</a></p>
+    </footer>
+
+    <script src="/javascript/script.js"></script>
 </body>
 </html>
