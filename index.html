@@ -1,301 +1,402 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Michael Whitfield Jr — Data Engineer &amp; Data Scientist</title>
-    <meta name="description" content="Portfolio of Michael Whitfield Jr — Data Engineer &amp; Data Scientist. Python, SQL, Airflow, AWS, scikit-learn. Open to full-time roles.">
-    <link rel="stylesheet" href="styles.css">
-    <script>
-        // Apply saved theme before paint to avoid flash
-        (function () {
-            const saved = localStorage.getItem('theme');
-            if (saved) document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Michael Whitfield Jr · Forward Deployed &amp; Data Engineer</title>
+  <meta name="description" content="Michael Whitfield Jr builds data pipelines next to the people who rely on them. Python, SQL, Airflow, Snowflake, Salesforce, and LLM extraction with rule-based checks." />
+  <meta name="theme-color" content="#2f6fad" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Michael Whitfield Jr · Forward Deployed & Data Engineer" />
+  <meta property="og:description" content="Data pipelines built next to the people who rely on them. Goldman Sachs, RevBlack, Grainger." />
+  <meta property="og:url" content="https://portfolio-green-eta-59.vercel.app/" />
+  <meta property="og:image" content="https://portfolio-green-eta-59.vercel.app/og.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
+  <a class="skip" href="#status">Skip to content</a>
 
-    <!-- Marching-squares background (p5.js + open-simplex-noise + sketch.js) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
-    <script src="/javascript/open-simplex-noise.js"></script>
-    <script src="/javascript/sketch.js"></script>
+  <!-- ================= HUD ================= -->
+  <header class="hud" id="hud">
+    <div class="hud__row">
+      <a class="hud__id" href="#top" aria-label="Back to title screen">
+        <canvas class="hud__face" id="hud-face" width="12" height="9" aria-hidden="true"></canvas>
+        <span class="hud__name">M. WHITFIELD JR</span>
+      </a>
+      <nav class="hud__nav" id="hud-nav" aria-label="Sections">
+        <a href="#status" data-sec="status">Status</a>
+        <a href="#quests" data-sec="quests">Quests</a>
+        <a href="#side-quests" data-sec="side-quests">Side quests</a>
+        <a href="#items" data-sec="items">Items</a>
+        <a href="#save" data-sec="save">Save</a>
+      </nav>
+      <div class="hud__right">
+        <button class="hud__btn" id="sfx-toggle" type="button" aria-pressed="false">SFX <span>OFF</span></button>
+        <button class="hud__btn hud__menu" id="menu-toggle" type="button" aria-expanded="false" aria-controls="hud-nav">Menu</button>
+      </div>
+    </div>
+    <div class="xp" aria-hidden="true">
+      <span class="xp__label">EXP</span>
+      <span class="xp__track"><span class="xp__fill" id="xp-fill"></span></span>
+      <span class="xp__area" id="xp-area">TITLE</span>
+    </div>
+  </header>
 
-    <nav>
-        <a href="#home" class="logo-container" aria-label="Home">
-            <img src="mikey-2026.png" alt="Logo" class="logo-img">
-        </a>
-        <ul class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#education">Education</a></li>
-        </ul>
-        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
-            </svg>
-            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-        </button>
-    </nav>
+  <main id="top">
+    <!-- ================= TITLE SCREEN ================= -->
+    <section class="title" aria-labelledby="title-name">
+      <canvas class="title__sky" id="sky" aria-hidden="true"></canvas>
+      <div class="wrap title__grid">
+        <div class="title__copy">
+          <p class="eyebrow">Player 1 · Salt Lake City, UT</p>
+          <h1 class="title__name" id="title-name">Michael<br />Whitfield Jr</h1>
+          <p class="title__class"><span>Forward Deployed</span> <span class="amp">&amp;</span> <span>Data Engineer</span></p>
 
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <span class="status-pill">Open to full-time Data Engineer &amp; Data Scientist roles</span>
-            <h1>Hello, I'm Michael Whitfield Jr</h1>
-            <p class="hero-subtitle">Data Engineer &amp; Data Scientist</p>
-            <p class="hero-tagline">Building data pipelines and ML systems that turn messy data into clear decisions.</p>
-            <div class="cta-row">
-                <a href="#projects" class="btn btn-primary">View Projects</a>
-                <a href="mailto:mlwhitfi24@gmail.com" class="btn btn-secondary">Get in Touch</a>
-            </div>
-            <div class="social-links">
-                <a href="https://github.com/LittleMac24" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub">
-                    <img src="github-icon-dark.svg" alt="" class="social-icon">
-                </a>
-                <a href="https://www.linkedin.com/in/michael-whitfield-jr-668727224/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn">
-                    <img src="linkedin-logo.png" alt="" class="social-icon">
-                </a>
-                <a href="mailto:mlwhitfi24@gmail.com" title="Email" aria-label="Email">
-                    <img src="email.png" alt="" class="social-icon">
-                </a>
-            </div>
+          <div class="dialog title__dialog">
+            <p class="dialog__speaker">Michael</p>
+            <p>I build data pipelines next to the people who rely on them. At Goldman Sachs I turned a 60-minute daily review of legal-entity records into a 5-minute one, using an LLM step that has to pass rule-based checks before a record gets approved.</p>
+            <span class="dialog__more" aria-hidden="true"></span>
+          </div>
+
+          <ul class="menu title__menu" aria-label="Start menu">
+            <li><a href="#quests">Quest log <small>work history</small></a></li>
+            <li><a href="#side-quests">Side quests <small>projects &amp; code</small></a></li>
+            <li><a href="#save">Save point <small>contact</small></a></li>
+            <li><a href="/Michael-Whitfield-Resume.pdf" target="_blank" rel="noopener">Resume.pdf <small>1 page</small></a></li>
+          </ul>
         </div>
+
+        <figure class="title__art">
+          <img src="/assets/michael-title.webp" width="832" height="1110" alt="Pixel art of Michael on a cliff above a lake, one hand raised toward the sky" />
+          <figcaption>Now playing: Goldman Sachs</figcaption>
+        </figure>
+      </div>
+      <a class="press-start" href="#status">Press start <span aria-hidden="true">▼</span></a>
+      <div class="ground" aria-hidden="true"></div>
     </section>
 
-    <section id="about">
-        <div class="content-section">
-            <h2 class="section-title">About Me</h2>
-            <div class="about-content">
-                <div class="about-image">
-                    <img src="grainger-pic.jpg" alt="Michael Whitfield Jr">
-                </div>
-                <div class="about-text">
-                    <p class="lead">I got into data the hard way &mdash; <strong>3rd place at the 2024 CCAC research competition</strong> for a model that quantified geographic fan bias in March Madness brackets. The math was fun. What hooked me was the engineering: cleaning <strong>76k brackets</strong>, building features from raw geography, shipping a Streamlit app someone could actually use.</p>
-                    <p>Since then I've spent two summers at Grainger &mdash; first building ETL pipelines on Airflow that cut processing time <strong>10%</strong>, then shipping predictive models that drove inventory decisions across <strong>11 distribution centers</strong>. Pipelines that don't break and models that move a number: that's the seam I want to keep working in.</p>
-                    <p>Currently looking for the next place to do that work. If you've got a hard data problem and want it solved cleanly, let's connect.</p>
-                    <div class="about-currently">
-                        <strong>Currently building</strong>
-                        Python tooling for sprint automation in ClickUp &middot; studying system design fundamentals &middot; brushing up SQL window functions and DSA patterns.
-                    </div>
-                </div>
-            </div>
-            <div class="about-stats">
-                <div class="about-stat">
-                    <span class="about-stat-value">🥉 CCAC 2024</span>
-                    <span class="about-stat-label">3rd place, research competition</span>
-                </div>
-                <div class="about-stat">
-                    <span class="about-stat-value">76k+</span>
-                    <span class="about-stat-label">brackets analyzed, 67% accuracy</span>
-                </div>
-                <div class="about-stat">
-                    <span class="about-stat-value">11 DCs</span>
-                    <span class="about-stat-label">distribution centers modeled</span>
-                </div>
-            </div>
+    <!-- ================= STATUS ================= -->
+    <section class="sec" id="status" aria-labelledby="status-h">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">Menu ▸ Status</p>
+          <h2 id="status-h">Status</h2>
+        </header>
+
+        <div class="win status">
+          <div class="status__portrait">
+            <canvas id="portrait" width="40" height="52" role="img" aria-label="Pixel sprite of Michael in a navy coat with a leather backpack"></canvas>
+            <p class="status__lv">P1 · Ready</p>
+          </div>
+
+          <dl class="sheet">
+            <div><dt>Name</dt><dd>Michael Whitfield Jr</dd></div>
+            <div><dt>Class</dt><dd>Forward Deployed &amp; Data Engineer</dd></div>
+            <div><dt>Base</dt><dd>Salt Lake City, UT</dd></div>
+            <div><dt>Guild</dt><dd>Goldman Sachs · Client Data Engineering</dd></div>
+            <div><dt>Origin</dt><dd>Purdue · B.S. Economics (Data Analytics), CS minor</dd></div>
+            <div><dt>Trait</dt><dd>U.S. Army Reserve veteran</dd></div>
+          </dl>
+
+          <div class="stats" aria-labelledby="stats-h">
+            <h3 class="label" id="stats-h">Stats</h3>
+            <ul>
+              <li><span class="stats__k">Daily review time</span><span class="stats__v">60→5 min</span><span class="stats__src">Goldman</span></li>
+              <li><span class="stats__k">Records under test</span><span class="stats__v">60K+</span><span class="stats__src">Goldman</span></li>
+              <li><span class="stats__k">Legal work items</span><span class="stats__v">150+</span><span class="stats__src">Goldman</span></li>
+              <li><span class="stats__k">Contract records loaded</span><span class="stats__v">700+</span><span class="stats__src">RevBlack</span></li>
+              <li><span class="stats__k">UAT sessions led</span><span class="stats__v">10+</span><span class="stats__src">RevBlack</span></li>
+              <li><span class="stats__k">Model accuracy gain</span><span class="stats__v">+12%</span><span class="stats__src">Grainger</span></li>
+            </ul>
+          </div>
+
+          <div class="dialog status__bio">
+            <p class="dialog__speaker">Michael</p>
+            <p>My best work happens where a business process still runs by hand and the rules live in people's heads. I sit with the people who own it, write those rules down as data, build the pipeline, and test it with them until they trust what comes out.</p>
+          </div>
+
+          <div class="abilities" aria-labelledby="abil-h">
+            <h3 class="label" id="abil-h">Abilities</h3>
+            <ul>
+              <li><strong>Requirements translation</strong><span>Turns contract rules and legal language into fields, mappings, and checks.</span></li>
+              <li><strong>UAT test design</strong><span>Writes the scenarios executives walk through before go-live.</span></li>
+              <li><strong>Live-system debugging</strong><span>Fixes CRM issues while the sales team is still using it.</span></li>
+              <li><strong>Status reporting</strong><span>Weekly progress, risks, and next steps for a VP of Sales.</span></li>
+            </ul>
+          </div>
         </div>
+      </div>
     </section>
 
-    <section id="skills">
-        <div class="content-section">
-            <h2 class="section-title">Skills &amp; Stack</h2>
-            <div class="skills-grid">
-                <div class="skill-group">
-                    <h3>Languages</h3>
-                    <div class="badge-row">
-                        <span class="badge">Python</span>
-                        <span class="badge">SQL</span>
-                        <span class="badge">JavaScript</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Data &amp; ML</h3>
-                    <div class="badge-row">
-                        <span class="badge">pandas</span>
-                        <span class="badge">scikit-learn</span>
-                        <span class="badge">NumPy</span>
-                        <span class="badge">Jupyter</span>
-                        <span class="badge">Streamlit</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Engineering</h3>
-                    <div class="badge-row">
-                        <span class="badge">Airflow</span>
-                        <span class="badge">Spark</span>
-                        <span class="badge">AWS</span>
-                        <span class="badge">Docker</span>
-                        <span class="badge">REST APIs</span>
-                    </div>
-                </div>
-                <div class="skill-group">
-                    <h3>Viz &amp; Reporting</h3>
-                    <div class="badge-row">
-                        <span class="badge">matplotlib</span>
-                        <span class="badge">seaborn</span>
-                        <span class="badge">Quarto</span>
-                        <span class="badge">Vite</span>
-                    </div>
-                </div>
+    <!-- ================= QUEST LOG ================= -->
+    <section class="sec" id="quests" aria-labelledby="quests-h">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">Menu ▸ Quest log</p>
+          <h2 id="quests-h">Quest log</h2>
+          <p class="sec__sub">Four towns on one road, from Indiana to Utah. Pick a town to walk there.<span class="kbd-hint"> Arrow keys work too.</span></p>
+        </header>
+
+        <div class="win map">
+          <p class="map__hint" aria-hidden="true">Swipe the map to see the whole road ▸</p>
+          <div class="map__scroller" id="map-scroller">
+            <div class="map__stage" id="map-stage">
+              <canvas id="map" width="288" height="128" role="img" aria-label="Pixel map of the route from Purdue in Indiana, to Grainger near Chicago, west across the plains to RevBlack in Heber City and Goldman Sachs in Salt Lake City"></canvas>
+              <div class="map__pins" id="map-pins" role="group" aria-label="Towns">
+                <button type="button" class="pin" data-town="goldman" aria-pressed="true">Goldman Sachs</button>
+                <button type="button" class="pin" data-town="revblack" aria-pressed="false">RevBlack</button>
+                <button type="button" class="pin" data-town="grainger" aria-pressed="false">Grainger</button>
+                <button type="button" class="pin" data-town="purdue" aria-pressed="false">Purdue</button>
+              </div>
             </div>
+          </div>
+          <div class="dialog map__dialog" id="map-dialog">
+            <p class="dialog__speaker" id="map-speaker">Goldman Sachs</p>
+            <p class="map__place" id="map-place">Salt Lake City, UT</p>
+            <p class="map__text"><span class="sr-only" aria-live="polite" id="map-live"></span><span id="map-type" aria-hidden="true">Current quest. Automating legal-entity reconciliation in Python, with an LLM extraction step that has to pass rule-based checks.</span></p>
+            <a class="map__jump" id="map-jump" href="#q-goldman">Read the log ▼</a>
+          </div>
         </div>
+
+        <ol class="log">
+          <li class="quest quest--active" id="q-goldman">
+            <div class="quest__side">
+              <span class="pill pill--active">Active quest</span>
+              <h3 class="quest__org">Goldman Sachs</h3>
+              <p class="quest__role">Data Steward · Client Data Engineering</p>
+              <p class="quest__meta"><span>Salt Lake City, UT</span><span>Aug 2026 – Present</span></p>
+            </div>
+            <div class="quest__main">
+              <ul class="quest__obj">
+                <li>Replaced a manual daily check of legal-entity records with an automated Python reconciliation workflow that flags records out of sync across internal systems. Review time went from 60 minutes to 5.</li>
+                <li>Added an LLM step that extracts key fields from LLC agreements and LPAs. Every output passes rule-based checks, and pytest covers every stage across 60K+ records, so results stay auditable.</li>
+                <li>Worked with Legal on 150+ entity work items, resolving document questions before approving records.</li>
+                <li>Scoped a database migration with Engineering by translating entity data requirements into field mappings.</li>
+              </ul>
+              <p class="gear"><span class="gear__label">Gear</span> <span class="chip">Python</span><span class="chip">pytest</span><span class="chip">LLM extraction</span><span class="chip">Rule-based validation</span></p>
+            </div>
+          </li>
+
+          <li class="quest" id="q-revblack">
+            <div class="quest__side">
+              <span class="pill pill--clear">Cleared</span>
+              <h3 class="quest__org">RevBlack</h3>
+              <p class="quest__role">Revenue Operations Consultant</p>
+              <p class="quest__meta"><span>Heber City, UT</span><span>Feb 2026 – May 2026</span></p>
+            </div>
+            <div class="quest__main">
+              <ul class="quest__obj">
+                <li>Turned a client's ambiguous contract rules into a Salesforce data model change with 10 new picklist fields and an updated Contract page layout.</li>
+                <li>Built a Python pipeline that standardized and loaded 700+ contract records into the new fields, giving the sales team contract data they could report on.</li>
+                <li>Served as the client's interim Salesforce admin, debugging live CRM issues and handling record creation and cleanup.</li>
+                <li>Led 10+ UAT sessions with executive stakeholders across 2 end-to-end process launches, writing the test scenarios and fixing workflow issues before go-live.</li>
+                <li>Reported weekly to the client's VP of Sales on progress, risks, and next steps.</li>
+              </ul>
+              <p class="gear"><span class="gear__label">Gear</span> <span class="chip">Salesforce</span><span class="chip">Python</span><span class="chip">UAT</span></p>
+            </div>
+          </li>
+
+          <li class="quest" id="q-grainger">
+            <div class="quest__side">
+              <span class="pill pill--clear">Cleared ×2</span>
+              <h3 class="quest__org">Grainger</h3>
+              <p class="quest__role">Data Engineering Intern, then Data Science Intern</p>
+              <p class="quest__meta"><span>Lake Forest, IL</span><span>Jun 2024 – Nov 2024</span></p>
+            </div>
+            <div class="quest__main">
+              <h4 class="quest__sub">Data Science Intern <span>Aug – Nov 2024</span></h4>
+              <ul class="quest__obj">
+                <li>Built a branch-demand feature for a DC-to-branch SKU transfer model, improving its accuracy by 12%.</li>
+                <li>Shared anomaly-detection visualizations with the operations team, surfacing 3+ critical abuse trends.</li>
+              </ul>
+              <h4 class="quest__sub">Data Engineering Intern <span>Jun – Aug 2024</span></h4>
+              <ul class="quest__obj">
+                <li>Replaced a legacy FTP process with an AWS S3 → Snowflake ELT pipeline, scheduled by an Apache Airflow DAG, cutting processing and delivery latency by 10%.</li>
+                <li>Delivered the new Snowflake data to analyst teams. Monthly analytical queries rose 5%.</li>
+              </ul>
+              <p class="gear"><span class="gear__label">Gear</span> <span class="chip">AWS S3</span><span class="chip">Snowflake</span><span class="chip">Airflow</span><span class="chip">Python</span><span class="chip">scikit-learn</span></p>
+            </div>
+          </li>
+
+          <li class="quest quest--origin" id="q-purdue">
+            <div class="quest__side">
+              <span class="pill pill--origin">Starting town</span>
+              <h3 class="quest__org">Purdue</h3>
+              <p class="quest__role">Daniels School of Business</p>
+              <p class="quest__meta"><span>West Lafayette, IN</span><span>Graduated Aug 2025</span></p>
+            </div>
+            <div class="quest__main">
+              <p class="quest__note">B.S. Economics with a Data Analytics concentration. Minor in Computer Science. Certificate in Entrepreneurship and Innovation.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
     </section>
 
-    <section id="experience">
-        <div class="content-section">
-            <h2 class="section-title">Experience</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <h3>Data Science Intern</h3>
-                    <div class="date">Grainger · Aug 2024 – Nov 2024</div>
-                    <p>Built predictive regression models and dashboards to optimize inventory transfer logic across 11 distribution centers.</p>
-                </div>
-                <div class="card">
-                    <h3>Data Engineering Intern</h3>
-                    <div class="date">Grainger · Jun 2024 – Aug 2024</div>
-                    <p>Engineered end-to-end ETL pipelines on Apache Airflow + AWS S3, cutting data processing time by 10% and improving downstream accessibility.</p>
-                </div>
-                <div class="card">
-                    <h3>Life Cycle Engineering Intern</h3>
-                    <div class="date">Raytheon · May 2023 – Aug 2023</div>
-                    <p>Modernized technical manuals and ran financial risk analysis on engineering lifecycles, contributing to meaningful program-level savings.</p>
-                </div>
+    <!-- ================= SIDE QUESTS ================= -->
+    <section class="sec" id="side-quests" aria-labelledby="side-h">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">Menu ▸ Side quests</p>
+          <h2 id="side-h">Side quests</h2>
+          <p class="sec__sub">Things I built on my own time. The code is public.</p>
+        </header>
+
+        <div class="sq-grid">
+          <article class="sq sq--cave">
+            <div class="sq__banner"><img class="sq__icon" data-icon="potion" alt="" width="60" height="60" /><span class="sq__type">Data pipeline</span></div>
+            <div class="sq__body">
+              <div class="sq__top"><h3>Batch Event Data Pipeline</h3><span class="pill pill--clear">Cleared · Dec 2025</span></div>
+              <p class="sq__hook">6.9M raw product events (6&nbsp;GB) in. Clean user and session tables out.</p>
+              <ul>
+                <li>Loaded the event log with Polars and audited it for nulls, duplicates, and test traffic.</li>
+                <li>Removed 3,514 duplicate events and normalized events into user-level and session-level datasets.</li>
+                <li>Proposed schema fixes, like promoting session and device fields out of a JSON metadata column, plus new instrumentation for token counts, cost, and latency.</li>
+                <li>Wrote the findings up in a Quarto report for non-technical readers.</li>
+              </ul>
+              <p class="gear"><span class="gear__label">Loot</span> <span class="chip">Polars</span><span class="chip">Quarto</span><span class="chip">Poetry</span></p>
+              <a class="sq__link" href="https://github.com/LittleMac24/latitude" target="_blank" rel="noopener">View code</a>
             </div>
+          </article>
+
+          <article class="sq sq--forest">
+            <div class="sq__banner"><img class="sq__icon" data-icon="chest" alt="" width="60" height="60" /><span class="sq__type">Data model</span></div>
+            <div class="sq__body">
+              <div class="sq__top"><h3>Event Update App</h3><span class="pill pill--wip">In progress</span></div>
+              <p class="sq__hook">A mobile app that turns a live event, like a birth or a wedding, into a timeline friends react to, vote on, and predict. I'm building the Postgres layer first.</p>
+              <ul>
+                <li>9 tables and 11 enum types on Supabase Postgres, with a CHECK constraint that keeps every update to exactly one content type.</li>
+                <li>One membership table runs the invited → active → removed state machine, so there's no separate invites table to keep in sync.</li>
+                <li>event_id is copied onto child tables so each row-level security check is a single membership lookup.</li>
+              </ul>
+              <p class="gear"><span class="gear__label">Loot</span> <span class="chip">PostgreSQL</span><span class="chip">Supabase</span><span class="chip">SQL migrations</span></p>
+              <a class="sq__link" href="https://github.com/LittleMac24/event-updates-app" target="_blank" rel="noopener">View code</a>
+            </div>
+          </article>
+
+          <article class="sq sq--court">
+            <div class="sq__banner"><img class="sq__icon" data-icon="orb" alt="" width="60" height="60" /><span class="sq__type">ML app</span></div>
+            <div class="sq__body">
+              <div class="sq__top"><h3>March Madness Fan Predictor</h3><span class="pill pill--trophy">3rd place · 2025</span></div>
+              <p class="sq__hook">Predicts which team a fan picks in their bracket from where they live. Placed 3rd in the NCAA &amp; CCAC Research Competition.</p>
+              <ul>
+                <li>Built Haversine distance features between 76K+ fans and every team, joined with KenPom ratings.</li>
+                <li>A RandomForest hit 67% accuracy on semifinal picks. Geography predicted picks better than team strength did.</li>
+                <li>Shipped a Streamlit app: enter a ZIP code and a matchup, get the predicted pick.</li>
+              </ul>
+              <p class="gear"><span class="gear__label">Loot</span> <span class="chip">scikit-learn</span><span class="chip">Streamlit</span><span class="chip">pandas</span></p>
+              <a class="sq__link" href="https://github.com/LittleMac24/ccac-competion" target="_blank" rel="noopener">View code</a>
+            </div>
+          </article>
+
+          <article class="sq sq--castle">
+            <div class="sq__banner"><img class="sq__icon" data-icon="key" alt="" width="60" height="60" /><span class="sq__type">API integration</span></div>
+            <div class="sq__body">
+              <div class="sq__top"><h3>ClickUp Sprint Importer</h3><span class="pill pill--clear">Cleared</span></div>
+              <p class="sq__hook">Builds a whole ClickUp board from one JSON file. Sprint setup went from 45+ minutes of clicking to one command.</p>
+              <ul>
+                <li>Resolves Space → Folder → List by name through the ClickUp REST API, then creates tasks and nested subtasks.</li>
+                <li>Prints success or failure for every create, so a bad row is easy to spot.</li>
+                <li>pytest mocks the HTTP layer, so tests never touch a live workspace.</li>
+              </ul>
+              <p class="gear"><span class="gear__label">Loot</span> <span class="chip">Python</span><span class="chip">requests</span><span class="chip">pytest</span></p>
+              <a class="sq__link" href="https://github.com/LittleMac24/clickup-automation" target="_blank" rel="noopener">View code</a>
+            </div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <section id="projects">
-        <div class="content-section">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="projects-grid">
+    <!-- ================= ITEMS ================= -->
+    <section class="sec" id="items" aria-labelledby="items-h">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">Menu ▸ Items</p>
+          <h2 id="items-h">Items</h2>
+          <p class="sec__sub">Every tool here was used on a real job or a public repo. Select one to see where.</p>
+        </header>
 
-                <article class="project-card">
-                    <div class="project-thumbnail">
-                        <img src="march-madness.png" alt="March Madness Fan Predictor">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tags">
-                            <span class="tag">ML</span>
-                            <span class="award-badge">🥉 3rd place · CCAC 2024</span>
-                        </div>
-                        <h3>March Madness Fan Predictor</h3>
-                        <p>RandomForest model predicting NCAA bracket choices by quantifying geographic fan bias. <strong>67% accuracy on 76k+ brackets</strong> using Haversine distance features and KenPom analytics.</p>
-                        <div class="badge-row">
-                            <span class="badge">Python</span>
-                            <span class="badge">scikit-learn</span>
-                            <span class="badge">Streamlit</span>
-                            <span class="badge">pandas</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/LittleMac24/ccac-competion" target="_blank" rel="noopener" class="btn btn-small">GitHub ↗</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-thumbnail project-thumbnail--placeholder">
-                        <span class="thumb-emoji">⚡</span>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tags">
-                            <span class="tag">Automation</span>
-                        </div>
-                        <h3>ClickUp Sprint Importer</h3>
-                        <p>Python CLI that turns a JSON sprint spec into a fully-structured ClickUp board — Space → Folder → List → Tasks → Subtasks — in one run. Tests included.</p>
-                        <div class="badge-row">
-                            <span class="badge">Python</span>
-                            <span class="badge">requests</span>
-                            <span class="badge">pytest</span>
-                            <span class="badge">REST API</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/LittleMac24/clickup-automation" target="_blank" rel="noopener" class="btn btn-small">GitHub ↗</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-thumbnail project-thumbnail--placeholder">
-                        <span class="thumb-emoji">📊</span>
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tags">
-                            <span class="tag">Data Analysis</span>
-                        </div>
-                        <h3>Shopping Behavior Analysis</h3>
-                        <p>EDA on retail shopper data — pandas/seaborn pipeline producing customer-segment insights and pairplot visualizations.</p>
-                        <div class="badge-row">
-                            <span class="badge">Python</span>
-                            <span class="badge">pandas</span>
-                            <span class="badge">seaborn</span>
-                            <span class="badge">Jupyter</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/LittleMac24/shopping-analysis" target="_blank" rel="noopener" class="btn btn-small">GitHub ↗</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <div class="project-thumbnail">
-                        <img src="product-analysis.png" alt="Latitude — Analysis & Reporting">
-                    </div>
-                    <div class="project-info">
-                        <div class="project-tags">
-                            <span class="tag">Reporting</span>
-                        </div>
-                        <h3>Latitude — Analysis &amp; Reporting</h3>
-                        <p>Reproducible Jupyter + Quarto workflow that turns raw data into a publishable HTML report. Clean separation between exploration and deliverable.</p>
-                        <div class="badge-row">
-                            <span class="badge">Python</span>
-                            <span class="badge">Jupyter</span>
-                            <span class="badge">Quarto</span>
-                            <span class="badge">Poetry</span>
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/LittleMac24/latitude" target="_blank" rel="noopener" class="btn btn-small">GitHub ↗</a>
-                            <a href="https://littlemac24.github.io/latitude/" target="_blank" rel="noopener" class="btn btn-small btn-primary-small">Live ↗</a>
-                        </div>
-                    </div>
-                </article>
-
+        <div class="win inv" id="inv">
+          <div class="inv__desc dialog" id="inv-desc" aria-live="polite">
+            <p class="dialog__speaker"><span id="inv-name">Python</span> <span class="inv__type" id="inv-type">Language</span></p>
+            <p id="inv-text">The Goldman reconciliation workflow, the RevBlack contract loader, and every side quest on this page.</p>
+          </div>
+          <div class="inv__group">
+            <p class="label inv__legend"><span class="inv__e" aria-hidden="true">E</span> marks a core tool. The rest are supporting tools.</p>
+            <div class="inv__grid" role="group" aria-label="Tools">
+              <button type="button" class="slot slot--e" data-item="python" data-icon="scroll">Python</button>
+              <button type="button" class="slot slot--e" data-item="sql" data-icon="scroll">SQL</button>
+              <button type="button" class="slot slot--e" data-item="apis" data-icon="key">REST APIs</button>
+              <button type="button" class="slot slot--e" data-item="salesforce" data-icon="key">Salesforce</button>
+              <button type="button" class="slot slot--e" data-item="snowflake" data-icon="chest">Snowflake</button>
+              <button type="button" class="slot slot--e" data-item="s3" data-icon="chest">AWS S3</button>
+              <button type="button" class="slot slot--e" data-item="airflow" data-icon="gear">Airflow</button>
+              <button type="button" class="slot slot--e" data-item="git" data-icon="gear">Git</button>
+              <button type="button" class="slot slot--e" data-item="pytest" data-icon="shield">pytest</button>
+              <button type="button" class="slot slot--e" data-item="llm" data-icon="orb">LLM extraction</button>
+              <button type="button" class="slot" data-item="polars" data-icon="potion">Polars</button>
+              <button type="button" class="slot" data-item="pandera" data-icon="shield">Pandera</button>
+              <button type="button" class="slot" data-item="postgres" data-icon="chest">PostgreSQL</button>
+              <button type="button" class="slot" data-item="sklearn" data-icon="orb">scikit-learn</button>
+              <button type="button" class="slot" data-item="streamlit" data-icon="book">Streamlit</button>
+              <button type="button" class="slot" data-item="quarto" data-icon="book">Quarto</button>
             </div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <section id="education">
-        <div class="content-section">
-            <h2 class="section-title">Education &amp; Awards</h2>
-            <div class="card-grid">
-                <div class="card">
-                    <h3>Purdue University</h3>
-                    <div class="date">2021 – 2025</div>
-                    <p>B.S. in Economics, Minor in Computer Science.</p>
-                    <p class="text-muted">Coursework: Data Structures, Algorithms, Machine Learning, Database Systems, Software Engineering.</p>
-                </div>
-                <div class="card">
-                    <h3>🥉 3rd Place — CCAC 2024</h3>
-                    <div class="date">NCAA &amp; CCAC Research Competition</div>
-                    <p>Won 3rd place for the March Madness Fan Predictor project — RandomForest model on 76k+ brackets.</p>
-                </div>
-                <div class="card">
-                    <h3>Purdue Undergraduate Research Symposium</h3>
-                    <div class="date">2024</div>
-                    <p>Third place finish for undergraduate research presentation.</p>
-                </div>
-            </div>
+    <!-- ================= SAVE POINT ================= -->
+    <section class="sec save" id="save" aria-labelledby="save-h">
+      <div class="wrap">
+        <header class="sec__head">
+          <p class="eyebrow">Menu ▸ Save</p>
+          <h2 id="save-h">Save point</h2>
+        </header>
+
+        <div class="win save__win">
+          <figure class="save__art" aria-hidden="true">
+            <img data-icon="floppy" data-scale="8" alt="" width="128" height="128" />
+            <figcaption>Slot 1 · M. Whitfield Jr</figcaption>
+          </figure>
+          <div class="dialog save__dialog">
+            <p class="dialog__speaker">Michael</p>
+            <p>Hiring for a forward deployed or data engineering role? Email is the fastest way to reach me.</p>
+          </div>
+          <ul class="menu save__menu">
+            <li class="save__row">
+              <span class="save__k">Email</span>
+              <a class="save__v" href="mailto:mlwhitfi24@gmail.com" id="email">mlwhitfi24@gmail.com</a>
+              <button type="button" class="hud__btn save__copy" id="copy-email">Copy</button>
+            </li>
+            <li class="save__row">
+              <span class="save__k">LinkedIn</span>
+              <a class="save__v" href="https://www.linkedin.com/in/michael-whitfield-jr-668727224/" target="_blank" rel="noopener">in/michael-whitfield-jr</a>
+            </li>
+            <li class="save__row">
+              <span class="save__k">GitHub</span>
+              <a class="save__v" href="https://github.com/LittleMac24" target="_blank" rel="noopener">@LittleMac24</a>
+            </li>
+            <li class="save__row">
+              <span class="save__k">Resume</span>
+              <a class="save__v" href="/Michael-Whitfield-Resume.pdf" target="_blank" rel="noopener">Michael-Whitfield-Resume.pdf</a>
+            </li>
+          </ul>
+          <p class="sr-only" id="toast" role="status"></p>
         </div>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <p>© <span id="year"></span> Michael Whitfield Jr · <a href="https://github.com/LittleMac24" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/michael-whitfield-jr-668727224/" target="_blank" rel="noopener">LinkedIn</a> · <a href="mailto:mlwhitfi24@gmail.com">mlwhitfi24@gmail.com</a></p>
-    </footer>
+  <footer class="foot">
+    <div class="wrap foot__row">
+      <p>© <span id="year">2026</span> Michael Whitfield Jr</p>
+      <p>Sprites and map drawn in code for this site.</p>
+    </div>
+  </footer>
 
-    <script src="/javascript/script.js"></script>
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
